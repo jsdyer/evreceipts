@@ -616,7 +616,7 @@ h2 {
   }
   .month {
     gap: 7px;
-    grid-template-columns: 33px repeat(2, minmax(0, 1fr));
+    grid-template-columns: 42px repeat(2, minmax(0, 1fr));
     font-size: 0.8rem;
   }
   .month > span {
