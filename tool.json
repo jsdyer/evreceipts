@@ -1,16 +1,25 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "evreceipts",
+  "title": "EV Receipts",
+  "description": "Compare the electric vehicles in federal incentive requests. Pick two regions, switch between purchases and leases and follow a model by month.",
+  "category": "money",
+  "tags": [
+    "EVAP",
+    "electric vehicles",
+    "rebates",
+    "incentives",
+    "BEV",
+    "PHEV",
+    "Transport Canada",
+    "leases"
+  ],
+  "icon": "receipt-text",
+  "url": "/evreceipts/",
+  "source": "https://github.com/jsdyer/evreceipts",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "snapshot",
+    "detail": "Transport Canada’s November 2026 Electric Vehicle Affordability Program file covers requests dated March 30 to November 30, 2026."
   }
 }

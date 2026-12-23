@@ -1,0 +1,11 @@
+{
+  "edition": "2026-12-22",
+  "sources": [
+    {
+      "file": "evap-november-2026-webstats-en.csv",
+      "url": "https://open.canada.ca/data/dataset/23344072-7118-4715-84a9-daf630ec76c8/resource/e05b011e-f782-44ad-913a-971de5730923/download/evap-november-2026-webstats-en.csv",
+      "sha256": "ee8743d6e93aca98e87428e25ad3c53f417ea2f9089fb152d7ea958be3bd4572",
+      "count": 105451
+    }
+  ]
+}
