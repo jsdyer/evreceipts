@@ -1,3 +1,4 @@
+import { startTrade } from './trade.mjs';
 import {
   $,
   count,
@@ -244,4 +245,5 @@ start((data, cfg) => {
   };
   share($('copy'));
   draw();
+  startTrade(p);
 });

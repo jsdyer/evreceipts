@@ -1,0 +1,8 @@
+{
+  "report":"https://www.eics-scei.gc.ca/report-rapport/Imports_of_electric_vehicles_from_China.htm",
+  "policy":"https://www.international.gc.ca/trade-commerce/controls-controles/electric-vehicle-vehicule-electrique/index.aspx?lang=eng",
+  "registrations":"https://www150.statcan.gc.ca/n1/tbl/csv/20100088-eng.zip",
+  "table":"https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2010008801",
+  "default_origin":"Asia",
+  "default_fuel":"Zero-emission"
+}

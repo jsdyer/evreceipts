@@ -707,3 +707,35 @@ h2 {
     break-inside: avoid;
   }
 }
+
+/* Quota reports and assembly origin */
+#toQuota{display:inline-block;margin-top:12px;color:#044c47;font-weight:700;font-size:.93rem}
+#incentives{margin-bottom:12px}
+#quota .kicker{color:#7df4d6;margin-bottom:6px}
+#quota label,#assembly label{min-width:0;max-width:100%}
+#quota select{background:#113a55}
+#qPeriod{margin:16px 0 8px;color:#d2edfb}
+#qFill{color:var(--act);font:720 clamp(2rem,5vw,3.8rem)/1.1 Title,DM,sans-serif;letter-spacing:-.045em}
+#qBody>.note{margin:14px 0}
+#qBody>div>.track{height:22px;margin:10px 0 8px;overflow:hidden}
+#qBar{background:#deff6c}
+#qChange{border-bottom:1px solid var(--line);padding-bottom:20px}
+#qMonths{margin-bottom:22px}
+.qLine{display:grid;grid-template-columns:44px 1fr 64px;align-items:center;gap:8px;margin:6px 0;font-size:.94rem}
+.qLine span{text-align:right}
+.qLine .track{margin:0}
+.qLine i{background:var(--color)}
+#assembly{background:#f6fff7;border:1px solid #8dc5b9;border-radius:21px;padding:23px 26px}
+#assembly h2,#assembly p{margin:12px 0}
+.assemblyFields{display:grid;grid-template-columns:1fr 1.2fr 1fr 1fr;gap:12px;margin:20px 0}
+#regStats{display:flex;align-items:center;gap:5px 16px;flex-wrap:wrap}
+#regStats strong{font-size:1.6rem;letter-spacing:-.05em}
+#regBars{display:flex;gap:4px;height:155px;margin:16px 0 6px;border-bottom:1px solid var(--line)}
+#regBars button{display:flex;align-items:end;flex:1;border-radius:3px 3px 0 0;background:#ddf4ea}
+#regBars button i{width:100%;background:#148072;border-radius:3px 3px 0 0}
+#regBars button[aria-pressed=true]{outline:2px solid #082e46;outline-offset:1px}
+#regBars button:hover i,#regBars button[aria-pressed=true] i{background:#083751}
+@media(max-width:810px){.assemblyFields{grid-template-columns:1fr 1fr;gap:8px}#regBars{gap:2px;height:118px}}
+@media(max-width:700px){#assembly{padding:16px;border-radius:15px}#quota label{width:100%}.assemblyFields select{padding:10px 5px;font-size:.89rem}}
+@media(max-width:420px){.assemblyFields{grid-template-columns:1fr}#regBars{gap:1px}}
+@media print{#quota .kicker,#qFill,#qPeriod{color:inherit}#regBars button{display:flex;print-color-adjust:exact}}

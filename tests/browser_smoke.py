@@ -17,13 +17,13 @@ def exercise(page):
     assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
     page.screenshot(path=ROOT / 'browser-checks' / f"{page.viewport_size['width']}.png")
     assert '2,791' in get('#lists').inner_text()
-    assert 'Tesla Model Y' in get('.pane').first.locator('button').first.inner_text()
-    assert 'Toyota Prius PHEV' in get('.pane').last.locator('button').first.inner_text()
+    assert 'Tesla Model Y' in get('#lists .pane').first.locator('button').first.inner_text()
+    assert 'Toyota Prius PHEV' in get('#lists .pane').last.locator('button').first.inner_text()
     get('#abs').click()
     get('#a').select_option('Canada')
     assert '12,009' in get('#lists').inner_text()
     get('#more').click()
-    assert get('.pane').first.locator('button').count() > 5
+    assert get('#lists .pane').first.locator('button').count() > 5
     get('.pick').first.click()
     assert 'Chevrolet Bolt' in get('#name').inner_text()
     get('summary').first.click()
@@ -39,6 +39,27 @@ def exercise(page):
     assert get('#timeline .selected').count()==1
     get('#reset').click()
     assert get('#choose').input_value()=='Tesla Model Y'
+    get('#toQuota').click()
+    get('#qBody').wait_for()
+    get('#qEdition').select_option('0')
+    assert get('#qFill').inner_text()=='40.3% used'
+    assert '29,233' in get('#qLeft').inner_text()
+    get('#cumulative').click()
+    assert '19,767' in get('#qMonths').inner_text()
+    assert '—' in get('#qMonths').inner_text()
+    page.screenshot(path=ROOT / 'browser-checks' / f"quota-{page.viewport_size['width']}.png")
+    get('#regEdition').select_option('0')
+    get('#regPeriod').select_option('2026-07')
+    get('#regOrigin').select_option('Asia')
+    get('#regFuel').select_option('Zero-emission')
+    assert '37,149' in get('#regStats').inner_text()
+    get('#regBars button').first.click()
+    assert '2017 Q1' in get('#regStats').inner_text()
+    with page.expect_download() as info:
+        get('#regExport').click()
+    assert '37149' in info.value.path().read_text()
+    assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+    get('#qReturn').click()
     previous = page.url
     get('#how').click()
     assert get('#method').evaluate("d => d.open")

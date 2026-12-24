@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="{{DESCRIPTION}}">
 <meta name="referrer" content="no-referrer">
-<title>Compare Canadian EV incentive requests by province and model · CoolCode</title>
+<title>Compare Canadian EV incentives, China import quota and registrations · CoolCode</title>
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./style.css">
 <link rel="preload" href="./display.woff2" as="font" type="font/woff2" crossorigin>
@@ -15,7 +15,7 @@
 <body data-tool-id="{{TOOL_ID}}">
 <a class="skip" href="#main">Skip to tool</a>
 <header><nav class="wrap"><a href="https://coolcode.ca/"><svg xmlns="http://www.w3.org/2000/svg" class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#092e45"/><path d="M27 5 10 28h11l-2 15 19-25H26z" fill="#d2fa53"/></svg>CoolCode.ca</a><a href="#method" id="how">Sources &amp; method ↓</a></nav>
-<div class="wrap hero"><div><div class="kicker">Canada &nbsp; / &nbsp; March – November 2026</div><h1>{{TITLE}}</h1><p class="intro">Which EV leads where you live? Compare federal incentive requests by model and see what changes when you switch from buying to leasing.</p>{{COMMITMENTS}}</div><svg class="car" viewBox="0 0 440 196" aria-hidden="true">
+<div class="wrap hero"><div><div class="kicker">Canada &nbsp; / &nbsp; Electric vehicles</div><h1>{{TITLE}}</h1><p class="intro">Which EV leads where you live? Compare federal incentive requests by model and see what changes when you switch from buying to leasing.</p>{{COMMITMENTS}}<a id="toQuota" href="#quota">China import quota and registrations ↓</a></div><svg class="car" viewBox="0 0 440 196" aria-hidden="true">
 <circle cx="325" cy="86" r="77" fill="#fff79b"/>
 <path d="m22 135 103-88 43 30 42-47 86 72 53-49 79 98H22" fill="#7ed7c8"/>
 <path d="m162 84 48-54 45 38-30-11-15 13-13-10zM98 70l27-23 27 20-25-6-10 9z" fill="#f5fff6"/>
@@ -32,7 +32,7 @@
 <path d="M207 144h94" stroke="#70a934" stroke-width="7"/>
 <g fill="#142d45"><circle cx="164" cy="144" r="24"/><circle cx="346" cy="144" r="24"/></g>
 <g fill="#e4fff1"><circle cx="164" cy="144" r="13"/><circle cx="346" cy="144" r="13"/></g></g></svg></div></header><main class="wrap" id="main"><div id="loading" class="bad" role="status">Loading the public records…<noscript> Enable JavaScript to explore the tables. The official sources are linked below.</noscript></div><div id="app" hidden><div id="controls">
-<div class="filters"><label>Region A<select id="a"></select></label><label>Region B<select id="b"></select></label><label>Agreement<select id="kind"><option value="">Buy and lease</option><option>Purchase</option><option>Lease</option></select></label><label>Vehicle type<select id="power"><option value="">All types</option><option value="BEV">Battery electric</option><option value="PHEV">Plug-in hybrid</option></select></label>
+<p class="kicker" id="incentives">Incentive requests · March – November 2026</p><div class="filters"><label>Region A<select id="a"></select></label><label>Region B<select id="b"></select></label><label>Agreement<select id="kind"><option value="">Buy and lease</option><option>Purchase</option><option>Lease</option></select></label><label>Vehicle type<select id="power"><option value="">All types</option><option value="BEV">Battery electric</option><option value="PHEV">Plug-in hybrid</option></select></label>
 <label>Month<select id="period"></select></label></div>
 <div class="row sub"><span>Recipient region · <strong id="total"></strong> requests in the file</span><div class="flow"><button id="reset">Reset</button><button id="copy">Copy comparison link</button></div></div></div>
 <section class="board" id="rank"><div class="row"><h2>Most requested models</h2><div class="chips"><button id="pct">Share</button><button id="abs">Requests</button></div></div>
@@ -45,12 +45,44 @@
 <div id="timeline"></div>
 <div class="row end"><a href="#rank" id="return">↑ Model rankings</a><a id="csv" target="_blank" rel="noopener noreferrer">Download CSV ↗</a></div>
 </section><p class="warning">A request can change as Transport Canada processes it. These counts describe requests received, without confirming a sale, an approval or a payout.</p></div>
+<section id="quota" class="board" tabindex="-1">
+<div class="row"><div><div class="kicker">Canada / Import quota</div><h2>Electric vehicles from China</h2></div>
+<label>Global Affairs report<select id="qEdition"></select></label></div>
+<p id="tradeLoading" role="status">Reading the utilization reports…</p>
+<div id="qBody" hidden>
+<p id="qPeriod"></p><div aria-live="polite"><div id="qFill"></div><div class="track"><i id="qBar"></i></div>
+<div class="row"><p id="qUsed"></p><p id="qLeft"></p></div></div>
+<p class="note" id="qChange"></p>
+<div class="row"><h3>Quota use by month</h3><div class="chips"><button id="monthly">Monthly</button><button id="cumulative">Running total</button></div></div>
+<p class="note" id="qLegend"></p>
+<div id="qMonths" class="duo"></div>
+<p class="note">A dash marks a future month. The latest month can be incomplete, and earlier utilization may be revised. The annual limit is the denominator throughout. Unused first-period access carried forward in Year 1.</p>
+<p>Global Affairs reports use of the import quota. Its categories include some hybrids and buses. Utilization alone cannot establish retail deliveries, Canadian registrations or incentive eligibility.</p>
+<div class="row end"><div class="flow"><a id="qSource">Utilization report ↗</a><a href="https://www.international.gc.ca/trade-commerce/controls-controles/electric-vehicle-vehicule-electrique/index.aspx?lang=eng">Quota notices ↗</a></div><button class="btn" id="qExport">Download months</button></div>
+</div></section>
+<section id="assembly" hidden>
+<div class="kicker">Statistics Canada / New vehicle registrations</div>
+<h2>Where were the vehicles assembled?</h2>
+<p>Compare regions of assembly across quarters. The Asia series includes many countries. It cannot isolate China or identify a vehicle’s brand.</p>
+<div class="assemblyFields">
+<label>Table release<select id="regEdition"></select></label><label>Fuel group<select id="regFuel"></select></label>
+<label>Assembly region<select id="regOrigin"></select></label><label>Quarter<select id="regPeriod"></select></label></div>
+<div id="regStats" aria-live="polite"></div>
+<div id="regBars" role="group" aria-label="Select a quarter to compare registrations"></div>
+<div class="row note"><span id="regStart"></span><span>New registrations</span><span id="regEnd"></span></div>
+<p class="note">Zero-emission includes battery electric and plug-in hybrid vehicles. North America includes Canada, Mexico and the United States. The share uses all Canadian registrations for the chosen fuel group and quarter.</p>
+<div class="row"><a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2010008801">Statistics Canada 20-10-0088-01 ↗</a><button class="btn" id="regExport">Download series</button></div>
+<p id="qChecked" class="note"></p>
+<div class="row"><a href="#controls" id="qReturn">↑ Incentive requests</a><button class="btn primary" id="shareQuota">Copy quota and registration link</button></div>
+</section>
 <!-- common-use-links -->
 <details id="method"><summary>Sources &amp; method</summary><h2>How to reproduce a comparison</h2><p>Transport Canada publishes the <a href="https://open.canada.ca/data/en/dataset/23344072-7118-4715-84a9-daf630ec76c8">Electric Vehicle Affordability Program (EVAP) statistics</a>. This reviewed <a href="https://open.canada.ca/data/dataset/23344072-7118-4715-84a9-daf630ec76c8/resource/e05b011e-f782-44ad-913a-971de5730923/download/evap-november-2026-webstats-en.csv">November 2026 CSV</a> has 105,451 request rows from March 30 to November 30. Coverage begins with the first row in this file. Older iZEV data is a different program.</p>
 <p>Group by recipient province or territory, using the published make and model. The dealer can be elsewhere. Canada includes all recipient regions. The menu includes regions represented in the file. Nunavut has no row in this edition. Filters for agreement, vehicle type and month set the denominator separately for each region. The share is the model’s requests divided by those filtered requests. Counts are exact. Percentages are rounded. Tied counts sort alphabetically.</p>
-<p>For example, in British Columbia, 2,791 of 19,023 requests mention the Tesla Model Y. The source breakdown shows each eligible amount and CSV record numbers for the selected model. A row counts once, with the header at 1. We leave out postal codes. Request dates can differ from transaction dates, and the publisher revises earlier months.</p><p>Contains information licensed under the <a href="https://open.canada.ca/en/open-government-licence-canada">Open Government Licence – Canada</a>. Shared links contain your selection and search text. Check before sharing.</p></details>
+<p>For example, in British Columbia, 2,791 of 19,023 requests mention the Tesla Model Y. The source breakdown shows each eligible amount and CSV record numbers for the selected model. A row counts once, with the header at 1. We leave out postal codes. Request dates can differ from transaction dates, and the publisher revises earlier months.</p><p>Contains information licensed under the <a href="https://open.canada.ca/en/open-government-licence-canada">Open Government Licence – Canada</a>. Shared links contain your selection and search text. Check before sharing.</p><h2>Quota and registration sources</h2>
+<p><a href="https://www.eics-scei.gc.ca/report-rapport/Imports_of_electric_vehicles_from_China.htm">Global Affairs Canada’s utilization report</a> supplies each quota year’s maximum, utilized and remaining amounts. We check the monthly totals against each period and the year. See the <a href="https://www.international.gc.ca/trade-commerce/controls-controles/notices-avis/1168.aspx?lang=eng">Year 1 import notice</a>. The quota year starts March 1, 2026 and closes February 28, 2027. Historical report stamps use Eastern time.</p>
+<p>Quarterly origin counts come from <a href="https://www150.statcan.gc.ca/n1/tbl/csv/20100088-eng.zip">Statistics Canada, table 20-10-0088-01 (ZIP)</a>, adapted under the <a href="https://www.statcan.gc.ca/en/reference/licence">Statistics Canada Open Licence</a>. Each registration quarter is compared with the same quarter a year earlier when available. <a href="./quota.json">Saved utilization reports and registration editions</a> include checksums. The separate links above record only the settings of their respective views.</p></details>
 </main>
-<footer class="wrap"><div class="row"><span>By Jeffrey Dyer · <a href="https://coolcode.ca/">CoolCode.ca</a></span><span>Data checked <time id="date">2026-12-22</time> · Canadian dollars</span></div>
+<footer class="wrap"><div class="row"><span>By Jeffrey Dyer · <a href="https://coolcode.ca/">CoolCode.ca</a></span><span>Incentive data checked <time id="date">2026-12-22</time> · Canadian dollars</span></div>
 <p>Searches and comparisons stay in your browser. The site counter receives the tool ID only. Source links open the publisher’s site.</p>
 <nav><a href="https://coolcode.ca/carbench/">Car Bench</a><a href="https://coolcode.ca/chargegaps/">Charge Gaps</a> <a href="{{SOURCE_URL}}">Source code</a> {{ISSUE_LINK}}</nav></footer>
 </body></html>

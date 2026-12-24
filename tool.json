@@ -1,7 +1,7 @@
 {
   "id": "evreceipts",
   "title": "EV Receipts",
-  "description": "Compare the electric vehicles in federal incentive requests. Pick two regions, switch between purchases and leases and follow a model by month.",
+  "description": "Compare EV incentive requests by model and region. Track Canada’s quota for EV imports from China and explore registrations by assembly region.",
   "category": "money",
   "tags": [
     "EVAP",
@@ -11,7 +11,13 @@
     "BEV",
     "PHEV",
     "Transport Canada",
-    "leases"
+    "leases",
+    "China",
+    "quota",
+    "vehicle imports",
+    "registrations",
+    "Global Affairs Canada",
+    "assembly"
   ],
   "icon": "receipt-text",
   "url": "/evreceipts/",
@@ -20,6 +26,6 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Transport Canada’s November 2026 Electric Vehicle Affordability Program file covers requests dated March 30 to November 30, 2026."
+    "detail": "Transport Canada EVAP requests from March to November 2026 sit alongside Global Affairs Canada quota reports and Statistics Canada quarterly registrations by assembly region."
   }
 }

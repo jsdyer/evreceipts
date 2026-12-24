@@ -72,7 +72,7 @@ def is_coolcode(tool):
             and tool["source"].rstrip("/") == f"https://github.com/jsdyer/{slug}")
 
 
-def render_page(page, tool, asset_prefix):
+def render_page(page, tool, asset_prefix, root=ROOT):
     page = page.replace("{{ASSET_PREFIX}}", asset_prefix)
     for token, key in {"TITLE": "title", "DESCRIPTION": "description", "TOOL_ID": "id", "SOURCE_URL": "source"}.items():
         placeholder = "{{" + token + "}}"
@@ -93,7 +93,21 @@ def render_page(page, tool, asset_prefix):
         page = page.replace(placeholder, markup if on_coolcode else "")
     if re.search(r"\{\{[A-Z_]+\}\}", page):
         raise ValueError("Unresolved template placeholder in web/index.html")
-    return add_search_metadata(page, tool, category="ReferenceApplication")
+    datasets = []
+    if slug == "evreceipts":
+        archive = json.loads((root / "web/quota.json").read_text())
+        table = archive["tables"][-1]
+        report = archive["reports"][-1]
+        for name,url,org,first,last in [
+            ("Imports of electric vehicles from China",report["url"],"Global Affairs Canada",
+             report["start"],min(report["updated"][:10],report["end"])),
+            ("New motor vehicle registrations by origin of assembly",archive["table"],"Statistics Canada",
+             min(table["quarters"]),max(table["quarters"]))]:
+            datasets.append({"@type":"Dataset","@id":url+"#dataset","name":name,"url":url,
+                             "description":tool["data_info"]["detail"],"spatialCoverage":"Canada",
+                             "creator":{"@type":"Organization","name":org},
+                             "temporalCoverage":f"{first}/{last}"})
+    return add_search_metadata(page, tool, category="ReferenceApplication", datasets=datasets)
 
 
 def build(root=ROOT):
@@ -115,7 +129,7 @@ def build(root=ROOT):
         if common and marker not in page:
             raise ValueError("Add the common-use-links marker to the main page")
         page = page.replace(marker, f'<nav aria-label="Common uses">{links}</nav>' if common else "")
-        index.write_text(render_page(page, tool, "./"), encoding="utf-8")
+        index.write_text(render_page(page, tool, "./", root), encoding="utf-8")
         for entry in common:
             directory = stage / entry["slug"]
             if directory.exists():
