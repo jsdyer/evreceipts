@@ -48,3 +48,5 @@ python3 -m pip install -r tests/browser-requirements.txt
 python3 -m playwright install chromium
 python3 tests/browser_smoke.py
 ```
+
+Live updates use [Statistics Canada table metadata](https://www150.statcan.gc.ca/t1/wds/rest/getAllCubesListLite) for product 20100088 and verify the final quarter against the CSV. Offline replay also accepts a saved interactive table page.

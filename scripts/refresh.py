@@ -98,7 +98,14 @@ def quota(blob):
 
 
 def registrations(blob,page):
-    release=dt.date.fromisoformat(re.search(r'Release date:\s*(\d{4}-\d{2}-\d{2})',page.decode())[1]).isoformat()
+    expected=None
+    if page.lstrip().startswith(b'['):
+        [info]=[r for r in json.loads(page) if str(r['productId'])=='20100088']
+        release=dt.datetime.fromisoformat(info['releaseTime']).date().isoformat()
+        expected=info['cubeEndDate'][:7]
+    else:
+        # Retain offline HTML replay for earlier editions.
+        release=dt.date.fromisoformat(re.search(r'Release date:\s*(\d{4}-\d{2}-\d{2})',page.decode())[1]).isoformat()
     require(release<=TODAY,'Future release')
     with zipfile.ZipFile(io.BytesIO(blob)) as z:
         require(z.getinfo('20100088.csv').file_size<5_000_000,'Large table')
@@ -125,6 +132,7 @@ def registrations(blob,page):
             require(len(values)>1 and sum(values.values())==2*total,'Assembly region check failed')
         for origin,n in group['All fuel types'].items():
             require(n==group['Zero-emission'][origin]+group['All other fuel types'][origin],'Fuel check failed')
+    require(not expected or max(series)==expected,'Release and registration periods differ')
     return {'released':release,'quarters':dict(sorted(series.items()))}
 
 
@@ -134,8 +142,8 @@ def fetch(url):
             req=Request(url,headers={'User-Agent':'CoolCode.ca public EV data check'})
             ctx=ssl.create_default_context(cafile=os.getenv('CODEX_PROXY_CERT'))
             with urlopen(req,timeout=50,context=ctx) as response:
-                data=response.read(5_000_001)
-                require(1000<len(data)<=5_000_000,'Review response size')
+                data=response.read(12_000_001)
+                require(1000<len(data)<=12_000_000,'Review response size')
                 return data
         except OSError:
             if attempt==2:
@@ -156,7 +164,8 @@ def collect(old,folder=None):
     html=read('report','report.html')
     blob=read('registrations','reg.zip')
     report=quota(html)
-    table=registrations(blob,read('table','table.html'))
+    source=read('table','table.html') if folder else fetch('https://www150.statcan.gc.ca/t1/wds/rest/getAllCubesListLite')
+    table=registrations(blob,source)
     prior=old.get('reports',[])
     tables=old.get('tables',[])
     if prior:
