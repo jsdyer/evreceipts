@@ -1,7 +1,7 @@
 {
   "id": "evreceipts",
   "title": "EV Receipts",
-  "description": "Compare EV incentive requests by model and region. Track Canada’s quota for EV imports from China and explore registrations by assembly region.",
+  "description": "Race EV models using Canadian incentive requests. Compare purchases and leases, track the China import quota and explore registrations.",
   "category": "money",
   "tags": [
     "EVAP",
@@ -17,7 +17,12 @@
     "vehicle imports",
     "registrations",
     "Global Affairs Canada",
-    "assembly"
+    "assembly",
+    "EV race",
+    "electric car quiz",
+    "vehicle models",
+    "Tesla Model Y",
+    "Toyota bZ"
   ],
   "icon": "receipt-text",
   "url": "/evreceipts/",

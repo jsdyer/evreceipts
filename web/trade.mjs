@@ -95,9 +95,9 @@ function setup(data,query){
   $('tradeLoading').hidden=true;$('qBody').hidden=false;$('assembly').hidden=false;
   if(query.get('view')==='quota'||query.has('quota'))$('quota').focus();
 }
-export function startTrade(params){
+export function startTrade(params, compare){
   $('toQuota').onclick=e=>{e.preventDefault();$('quota').scrollIntoView();$('quota').focus({preventScroll:true})};
-  $('qReturn').onclick=e=>{e.preventDefault();$('controls').scrollIntoView();$('a').focus({preventScroll:true})};
+  $('qReturn').onclick=e=>{e.preventDefault();compare();$('controls').scrollIntoView();$('a').focus({preventScroll:true})};
   getFile('quota.json').then(data=>setup(data,params)).catch(error=>{
     $('tradeLoading').textContent='Quota and registration data could not load. Visit the official reports under Sources & method.';console.error(error);
   });

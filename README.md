@@ -5,8 +5,18 @@
 Compare the electric vehicles in federal incentive requests. Pick two regions, switch between purchases and leases and follow a model by month. [See China import quota utilization and registrations](https://coolcode.ca/evreceipts/#view=quota) in a separate panel.
 
 <!-- coolcode:guide -->
-Compare British Columbia with Nova Scotia. Tesla Model Y leads in B.C. with 2,791 requests. Toyota Prius PHEV leads in Nova Scotia with 168. Try Lease or choose a bar to see that model by month and find its CSV records. In the China import quota panel, switch to Running total to see how both periods contribute to the annual figure.
+Guess which EV led lease requests in British Columbia. Switch to purchases to see the lead change, then try July 2026 leases for a tie. After the race, pick any car to inspect the exact CSV records. Compare regions opens the complete rankings. The import quota and registration charts use separate sources.
 <!-- /coolcode:guide -->
+
+## Model race
+
+[Race the B.C. leases](https://coolcode.ca/evreceipts/#race=play&region=British+Columbia&agreement=Lease) or [inspect the result](https://coolcode.ca/evreceipts/#race=show&region=British+Columbia&agreement=Lease). Choose the recipient region, agreement and optional month. Pick the model you think leads. The race is based on federal incentive requests and includes all vehicle types in the EVAP file. It uses the same rows as Compare regions.
+
+For each selection, count CSV rows by Vehicle Make and Model. Sort the counts descending with alphabetical order for ties. Show the top three in alphabetical order and include everyone tied for first, even when more than three tie. Any first-place finisher wins. Where every choice would win, the results appear without a guess. Empty selections are marked explicitly. The share divides a model’s count by **all** requests under the selected filters. The gap subtracts second place from first place. The distance each illustrated car covers is its count divided by the highest count. The motion is for comparison only. Reduced motion shows the finish immediately.
+
+British Columbia has 4,100 lease requests and 14,923 purchase requests in the full period. Toyota bZ led leases with 568, ahead of Chevrolet Bolt with 470. Tesla Model Y led purchases with 2,637. [In July alone](https://coolcode.ca/evreceipts/#race=show&region=British+Columbia&agreement=Lease&month=2026-07), Ford Mach-E and Toyota bZ tied on 25 lease requests, just ahead of Toyota Prius PHEV on 24. Choose a car after the finish to open Compare regions with its CSV records expanded. The selected car is shown in the first region.
+
+Next region keeps the agreement and looks for the next playable region for that month. If no other region qualifies, it tries the whole period. Copy link preserves the question or revealed result, leaving out your guess. Pick Guess again to hide an answer. Earlier comparison and quota links still open their own views.
 
 ## What the records mean
 
@@ -30,7 +40,7 @@ For quota and registration data, edit [trade-sources.json](trade-sources.json) t
 
 For the incentive view, follow these steps.
 
-1. Edit [web/presets.json](web/presets.json). Set regions to two published recipient regions or Canada, model to a published make and model, and pageSize to a positive integer. The first entry opens by default. Visitors can use the complete index.
+1. Edit [web/presets.json](web/presets.json). Set regions to two published recipient regions or Canada, model to a published make and model, and pageSize to a positive integer. Set `race.region` and `race.agreement` to the desired starting race, e.g. `"Ontario"` and `"Purchase"`. List preferred recipient regions in `race.stops` for the Next region button. All other regions in the source are appended automatically. The default comparison remains separate from the starting race.
 2. A preset change needs no network refresh. For a source change, download the official files, check their layout and coverage, calculate each digest with `sha256sum` and edit the URL, file name and digest in sources.json. Advance edition to the actual review date. Replace the single cumulative file and its expected count and date range in sources.json. Keep the previous version in Git and compare the overlap for revisions. Never append overlapping EVAP editions or merge the earlier iZEV program. Recheck the fields and validation in scripts/collect.py for a new edition.
 3. Run `python3 scripts/collect.py --output /tmp/evreceipts-review.json`. Add `--cache /path/to/files` to read the named files offline. Review changes in counts, any missing values, the worked examples and exact source references before copying the result to web/records.json. Keep earlier releases available in Git. Update dates and examples in web/index.html, tool.json, this guide and the tests as needed.
 4. Run the checks below. Preview with `python3 -m http.server 8000 --directory dist`. Check the selected examples and the sources on desktop and mobile. Commit only reviewed inputs, source, tests and documentation. Verify both Git email fields and run `git push origin main`. The Pages workflow builds offline and publishes after tests pass.

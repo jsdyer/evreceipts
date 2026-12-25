@@ -8,6 +8,7 @@
 <title>Compare Canadian EV incentives, China import quota and registrations · CoolCode</title>
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./race.css">
 <link rel="preload" href="./display.woff2" as="font" type="font/woff2" crossorigin>
 <script type="module" src="./app.mjs"></script>
 {{VISIT_COUNTER}}
@@ -15,7 +16,7 @@
 <body data-tool-id="{{TOOL_ID}}">
 <a class="skip" href="#main">Skip to tool</a>
 <header><nav class="wrap"><a href="https://coolcode.ca/"><svg xmlns="http://www.w3.org/2000/svg" class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#092e45"/><path d="M27 5 10 28h11l-2 15 19-25H26z" fill="#d2fa53"/></svg>CoolCode.ca</a><a href="#method" id="how">Sources &amp; method ↓</a></nav>
-<div class="wrap hero"><div><div class="kicker">Canada &nbsp; / &nbsp; Electric vehicles</div><h1>{{TITLE}}</h1><p class="intro">Which EV leads where you live? Compare federal incentive requests by model and see what changes when you switch from buying to leasing.</p>{{COMMITMENTS}}<a id="toQuota" href="#quota">China import quota and registrations ↓</a></div><svg class="car" viewBox="0 0 440 196" aria-hidden="true">
+<div class="wrap hero"><div><div class="kicker">Canada &nbsp; / &nbsp; Electric vehicles</div><h1>{{TITLE}}</h1><p class="intro">Guess which EV led federal incentive requests. Try your province or switch from buying to leasing.</p>{{COMMITMENTS}}</div><svg class="car" viewBox="0 0 440 196" aria-hidden="true">
 <circle cx="325" cy="86" r="77" fill="#fff79b"/>
 <path d="m22 135 103-88 43 30 42-47 86 72 53-49 79 98H22" fill="#7ed7c8"/>
 <path d="m162 84 48-54 45 38-30-11-15 13-13-10zM98 70l27-23 27 20-25-6-10 9z" fill="#f5fff6"/>
@@ -31,7 +32,109 @@
 <path d="m232 106 2 33m-38 4h112" fill="none" stroke-width="2"/>
 <path d="M207 144h94" stroke="#70a934" stroke-width="7"/>
 <g fill="#142d45"><circle cx="164" cy="144" r="24"/><circle cx="346" cy="144" r="24"/></g>
-<g fill="#e4fff1"><circle cx="164" cy="144" r="13"/><circle cx="346" cy="144" r="13"/></g></g></svg></div></header><main class="wrap" id="main"><div id="loading" class="bad" role="status">Loading the public records…<noscript> Enable JavaScript to explore the tables. The official sources are linked below.</noscript></div><div id="app" hidden><div id="controls">
+<g fill="#e4fff1"><circle cx="164" cy="144" r="13"/><circle cx="346" cy="144" r="13"/></g></g></svg></div></header><main class="wrap" id="main"><div id="loading" class="bad" role="status">Loading the public records…<noscript> Enable JavaScript to explore the tables. The official sources are linked below.</noscript></div><div id="app" hidden>
+<nav id="modes" aria-label="EV Receipts views">
+  <button id="race-mode" aria-controls="race">Model race</button>
+  <button id="compare-mode" aria-controls="explorer">Compare regions</button>
+  <a id="toQuota" href="#quota">China quota &amp; registrations ↓</a>
+</nav>
+<section id="race" hidden aria-label="EV incentive request race">
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <g id="ev-tyres" stroke="#07243a" stroke-width="2">
+      <circle cx="32" cy="42" r="12" fill="#0a1c2c"/>
+      <circle cx="104" cy="42" r="12" fill="#0a1c2c"/>
+      <circle cx="32" cy="42" r="7" fill="#e9fff5"/>
+      <circle cx="104" cy="42" r="7" fill="#e9fff5"/>
+      <path d="M32 37v10m-5-5h10m67-5v10m-5-5h10" stroke="#517180" stroke-width="2.5"/>
+    </g>
+  </defs>
+  <symbol id="ev-coupe" viewBox="0 0 136 56">
+    <g stroke="#051f35" stroke-width="2.5" stroke-linejoin="round">
+      <path d="M4 23h17L46 9q19-8 35 1l21 12 19 3 11 9v10H4Z" fill="currentColor"/>
+      <path d="M36 22 53 11l8-1v12zm32-12q12 0 25 12H68z" fill="#194361"/>
+      <path d="M46 40h44M8 29h13M65 27h9"/>
+      <path d="M116 30h10l4 5h-10Z" fill="#fffce4" stroke="none"/>
+      <path d="m74 12 11 8M52 13l-9 6" stroke="#69b8d1"/>
+    </g><use href="#ev-tyres"/>
+  </symbol>
+  <symbol id="ev-hatch" viewBox="0 0 136 56">
+    <g stroke="#051f35" stroke-width="2.5" stroke-linejoin="round">
+      <path d="m4 39 7-15L20 4h55l22 17 29 4 6 9-4 10H4Z" fill="currentColor"/>
+      <path d="M18 21 25 9h28v12zm42-12h13l15 12H60Z" fill="#194361"/>
+      <path d="M45 40h45M9 24h10M62 27h8M22 27h8M11 4h36"/>
+      <path d="M117 29h9l4 6h-13Z" fill="#fffce4" stroke="none"/>
+      <path d="m68 11 10 8M39 11l-8 8" stroke="#69b8d1"/>
+    </g><use href="#ev-tyres"/>
+  </symbol>
+  <symbol id="ev-suv" viewBox="0 0 136 56">
+    <g stroke="#051f35" stroke-width="2.5" stroke-linejoin="round">
+      <path d="M3 26 21 7h60l22 15 22 2 7 8v12H3Z" fill="currentColor"/>
+      <path d="M16 23 24 12h32v11zm47-11h15l15 11H63z" fill="#194361"/>
+      <path d="M45 40h45M5 29h13M65 28h8M29 28h8M22 3h51"/>
+      <path d="M115 27h10l5 6h-12Z" fill="#fffce4" stroke="none"/>
+      <path d="m70 14 10 7M45 14l-8 7" stroke="#69b8d1"/>
+    </g><use href="#ev-tyres"/>
+  </symbol>
+</svg>
+  <div class="race-pickers">
+    <label>Recipient region<select id="race-region"></select></label>
+    <div role="group" aria-label="Agreement" class="agreements">
+      <button id="purchases">Purchases</button><button id="leases">Leases</button>
+    </div>
+    <label>Requests in<select id="race-period"></select></label>
+  </div>
+  <div class="race-core">
+    <div id="course">
+      <svg viewBox="0 0 580 118" aria-hidden="true" class="scenery">
+        <defs>
+          <linearGradient id="daylight" x1="0" y1="0" x2="0" y2="1">
+            <stop stop-color="#5bc4df"/><stop offset="1" stop-color="#c3f9e6"/>
+          </linearGradient>
+          <pattern id="windows" width="12" height="12" patternUnits="userSpaceOnUse">
+            <path d="M2 0h4v6H2z" fill="#fcf7af"/>
+          </pattern>
+          <pattern id="rail" width="56" height="14" patternUnits="userSpaceOnUse">
+            <path d="M0 0h56v14H0" fill="#fbf4de"/><path d="M0 14 12 0h28L28 14" fill="#f26146"/>
+          </pattern>
+          <g id="spruce" fill="#155662"><path d="M0 0 12-22H7l10-18h-4l10-20 11 20h-5l11 18h-5L46 0Z"/></g>
+        </defs>
+        <path fill="url(#daylight)" d="M0 0h580v118H0z"/>
+        <circle cx="391" cy="55" r="45" fill="#fff191"/>
+        <g fill="#f8ffec"><path d="M268 35h80c0-9-14-12-19-9-4-19-31-21-38-3-11-4-22 2-23 12M76 26h104c-4-8-18-8-24-7-8-18-31-15-35 0-11-5-22-3-45 7"/></g>
+        <path d="M0 68 104 16l48 32 50-37 47 41 41-11 92 56 67-52 52 47 79-55v73H0Z" fill="#5cabc0"/>
+        <path d="m153 49 49-38 47 41-40-19-3 9-10-10zM69 34l35-18 38 25-32-10-7 7-11-9z" fill="#e3fff8"/>
+        <path d="M0 45q65-24 160 27t114-1q61 28 147 0T580 24v89H0Z" fill="#289789"/>
+        <path d="M0 87q75-50 207-9t191 15q100-47 182-25v46H0Z" fill="#69bfa4"/>
+        <path fill="#24657c" d="M411 110V74h23V43h17V29h5v14h8v32h15V49h16V27h29v56h14V65h14v43Z"/>
+        <path fill="url(#windows)" d="M438 48h23v45h-23zm61-17h20v65h-20z"/>
+        <g stroke="#11546a" fill="none">
+          <path d="M34 25v85m-12-77h24M260 42v68m-12-61h24M0 29q12 3 34 4 127 49 226 16 60 22 114 18" stroke-width="2"/>
+          <path d="M34 25v85M260 42v68" stroke-width="4"/>
+        </g>
+        <use href="#spruce" x="3" y="110"/><use href="#spruce" x="46" y="124"/>
+        <use href="#spruce" x="71" y="99"/><use href="#spruce" x="112" y="124"/>
+        <use href="#spruce" x="542" y="109"/><use href="#spruce" x="518" y="128"/>
+        <path d="M0 95h580v15H0z" fill="#205868"/>
+        <path d="M0 104h580v14H0z" fill="url(#rail)"/>
+      </svg>
+      <div id="lanes" role="group" aria-label="Models in the race"></div>
+      <p id="scale"></p>
+    </div>
+    <div id="booth">
+      <div id="scope"></div>
+      <div id="finish" role="status" aria-atomic="true"></div>
+      <div id="race-actions">
+        <button id="replay-race">Reveal results</button>
+        <button id="next-race">Next region →</button>
+      </div>
+      <div id="race-links"><button id="inspect-race">Check rows</button><button id="retry-race">Guess again</button><button id="race-copy">Copy link</button></div>
+    </div>
+  </div>
+  <p class="race-foot"><a id="race-source" target="_blank" rel="noopener noreferrer">Transport Canada · EVAP CSV ↗</a><span>Each request counts once. A request doesn’t confirm a sale, approval or payment.</span></p>
+</section>
+<div id="explorer">
+<div id="controls">
 <p class="kicker" id="incentives">Incentive requests · March – November 2026</p><div class="filters"><label>Region A<select id="a"></select></label><label>Region B<select id="b"></select></label><label>Agreement<select id="kind"><option value="">Buy and lease</option><option>Purchase</option><option>Lease</option></select></label><label>Vehicle type<select id="power"><option value="">All types</option><option value="BEV">Battery electric</option><option value="PHEV">Plug-in hybrid</option></select></label>
 <label>Month<select id="period"></select></label></div>
 <div class="row sub"><span>Recipient region · <strong id="total"></strong> requests in the file</span><div class="flow"><button id="reset">Reset</button><button id="copy">Copy comparison link</button></div></div></div>
@@ -44,7 +147,7 @@
 <p class="note">Select a month above to narrow the rankings. This chart keeps all months in view. March covers only March 30–31.</p>
 <div id="timeline"></div>
 <div class="row end"><a href="#rank" id="return">↑ Model rankings</a><a id="csv" target="_blank" rel="noopener noreferrer">Download CSV ↗</a></div>
-</section><p class="warning">A request can change as Transport Canada processes it. These counts describe requests received, without confirming a sale, an approval or a payout.</p></div>
+</section><p class="warning">A request can change as Transport Canada processes it. These counts describe requests received, without confirming a sale, an approval or a payout.</p></div></div>
 <section id="quota" class="board" tabindex="-1">
 <div class="row"><div><div class="kicker">Canada / Import quota</div><h2>Electric vehicles from China</h2></div>
 <label>Global Affairs report<select id="qEdition"></select></label></div>
@@ -78,6 +181,9 @@
 <!-- common-use-links -->
 <details id="method"><summary>Sources &amp; method</summary><h2>How to reproduce a comparison</h2><p>Transport Canada publishes the <a href="https://open.canada.ca/data/en/dataset/23344072-7118-4715-84a9-daf630ec76c8">Electric Vehicle Affordability Program (EVAP) statistics</a>. This reviewed <a href="https://open.canada.ca/data/dataset/23344072-7118-4715-84a9-daf630ec76c8/resource/e05b011e-f782-44ad-913a-971de5730923/download/evap-november-2026-webstats-en.csv">November 2026 CSV</a> has 105,451 request rows from March 30 to November 30. Coverage begins with the first row in this file. Older iZEV data is a different program.</p>
 <p>Group by recipient province or territory, using the published make and model. The dealer can be elsewhere. Canada includes all recipient regions. The menu includes regions represented in the file. Nunavut has no row in this edition. Filters for agreement, vehicle type and month set the denominator separately for each region. The share is the model’s requests divided by those filtered requests. Counts are exact. Percentages are rounded. Tied counts sort alphabetically.</p>
+<h2>How to check the race</h2>
+<p>Choose the recipient region, agreement and request month. The race includes every vehicle type in the incentive file. It shows up to three leading models in alphabetical order, plus any additional models tied for first. If nobody can lose, the game shows the result without a guess. Select any first-place model to win. At the finish each car’s distance is proportional to its requests divided by the leading count. The cars are illustrations. Their movement does not show when requests arrived.</p>
+<p>Tap a car after the race to see its request records. For B.C. leases over the whole period, filter the November CSV to British Columbia under Recipient Province/Territory and Lease under Purchase or Lease. Count the rows for each Vehicle Make and Model. Toyota bZ appears 568 times among 4,100 requests. For the same region under Purchase, Tesla Model Y leads with 2,637 of 14,923.</p>
 <p>For example, in British Columbia, 2,791 of 19,023 requests mention the Tesla Model Y. The source breakdown shows each eligible amount and CSV record numbers for the selected model. A row counts once, with the header at 1. We leave out postal codes. Request dates can differ from transaction dates, and the publisher revises earlier months.</p><p>Contains information licensed under the <a href="https://open.canada.ca/en/open-government-licence-canada">Open Government Licence – Canada</a>. Shared links contain your selection and search text. Check before sharing.</p><h2>Quota and registration sources</h2>
 <p><a href="https://www.eics-scei.gc.ca/report-rapport/Imports_of_electric_vehicles_from_China.htm">Global Affairs Canada’s utilization report</a> supplies each quota year’s maximum, utilized and remaining amounts. We check the monthly totals against each period and the year. See the <a href="https://www.international.gc.ca/trade-commerce/controls-controles/notices-avis/1168.aspx?lang=eng">Year 1 import notice</a>. The quota year starts March 1, 2026 and closes February 28, 2027. Historical report stamps use Eastern time.</p>
 <p>Quarterly origin counts come from <a href="https://www150.statcan.gc.ca/n1/tbl/csv/20100088-eng.zip">Statistics Canada, table 20-10-0088-01 (ZIP)</a>, adapted under the <a href="https://www.statcan.gc.ca/en/reference/licence">Statistics Canada Open Licence</a>. Each registration quarter is compared with the same quarter a year earlier when available. <a href="./quota.json">Saved utilization reports and registration editions</a> include checksums. The separate links above record only the settings of their respective views.</p></details>

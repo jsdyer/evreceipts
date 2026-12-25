@@ -4,5 +4,17 @@
     "Nova Scotia"
   ],
   "model": "Tesla Model Y",
-  "pageSize": 5
+  "pageSize": 5,
+  "race": {
+    "region": "British Columbia",
+    "agreement": "Lease",
+    "stops": [
+      "British Columbia",
+      "Ontario",
+      "Nova Scotia",
+      "Quebec",
+      "Alberta",
+      "Canada"
+    ]
+  }
 }

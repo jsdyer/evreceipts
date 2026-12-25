@@ -1,3 +1,4 @@
+import { createRace } from './race.mjs';
 import { startTrade } from './trade.mjs';
 import {
   $,
@@ -244,6 +245,43 @@ start((data, cfg) => {
     $('pct').focus({ preventScroll: true });
   };
   share($('copy'));
-  draw();
-  startTrade(p);
+
+  function view(game) {
+    $('race').hidden = !game;
+    $('explorer').hidden = game;
+    $('race-mode').setAttribute('aria-pressed', game);
+    $('compare-mode').setAttribute('aria-pressed', !game);
+  }
+  function compare() {
+    view(false);
+    draw();
+  }
+  function inspect(heat, model) {
+    const other = $('a').value === heat.region ? $('b').value : $('a').value;
+    $('a').value = heat.region;
+    $('b').value = other === heat.region ? (heat.region === 'Canada' ? regions[1] : 'Canada') : other;
+    $('kind').value = heat.kind;
+    $('power').value = '';
+    $('period').value = heat.period;
+    $('choose').value = model;
+    expanded = false;
+    absolute = true;
+    compare();
+    const proof = $('focus').querySelector('details');
+    proof.open = true;
+    $('model').tabIndex = -1;
+    $('model').focus({ preventScroll: true });
+    $('model').scrollIntoView();
+  }
+  const showRace = createRace(data, cfg, p, regions, months, inspect);
+  function game() {
+    view(true);
+    showRace();
+  }
+  $('race-mode').onclick = game;
+  $('compare-mode').onclick = compare;
+  const legacy = [...keys, 'view', 'unit', 'quota', 'controls', 'rank', 'model', 'incentives'].some(key => p.has(key));
+  if (legacy) compare();
+  else game();
+  startTrade(p, compare);
 });

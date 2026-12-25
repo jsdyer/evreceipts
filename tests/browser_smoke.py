@@ -16,6 +16,45 @@ def exercise(page):
     get('#app').wait_for()
     assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
     page.screenshot(path=ROOT / 'browser-checks' / f"{page.viewport_size['width']}.png")
+    assert get('#race').is_visible()
+    assert get('#explorer').is_hidden()
+    assert get('#lanes button').count() == 3
+    assert '568' not in get('#race').inner_text()
+    page.get_by_role('button',name='Pick Toyota bZ').press('Enter')
+    assert 'You got it!' in get('#finish').inner_text()
+    assert '568 of 4,100' in get('#finish').inner_text()
+    assert get('#lanes .first').count() == 1
+    assert page.url.endswith('#race=show&region=British+Columbia&agreement=Lease')
+    page.reload()
+    get('#lanes button').first.wait_for()
+    assert '568 of 4,100' in get('#finish').inner_text()
+    assert 'You got it!' not in get('#finish').inner_text()
+    get('#purchases').click()
+    assert '2,637 of 14,923' in get('#finish').inner_text()
+    get('#leases').click()
+    get('#race-period').select_option('2026-07')
+    assert '2 models tied' in get('#finish').inner_text()
+    assert get('#lanes .first').count()==2
+    get('#retry-race').click()
+    page.get_by_role('button', name='Pick Ford Mach-E').click()
+    assert 'You got it!' in get('#finish').inner_text()
+    get('#race-period').select_option('')
+    get('#next-race').click()
+    assert get('#race-region').input_value() == 'Ontario'
+    page.get_by_role('button',name='Pick Ford Mach-E').click()
+    assert '1,124' in get('#finish').inner_text()
+    get('#race-period').select_option('2026-03')
+    get('#race-region').select_option('Yukon')
+    assert get('#lanes button').count()==0
+    assert 'No requests' in get('#finish').inner_text()
+    get('#race-region').select_option('British Columbia')
+    get('#race-period').select_option('')
+    get('#inspect-race').click()
+    get('#focus details small').first.wait_for()
+    assert get('#choose').input_value()=='Toyota bZ'
+    assert '568 of 4,100' in get('#focus').inner_text()
+    assert get('#kind').input_value()=='Lease'
+    get('#reset').click()
     assert '2,791' in get('#lists').inner_text()
     assert 'Tesla Model Y' in get('#lists .pane').first.locator('button').first.inner_text()
     assert 'Toyota Prius PHEV' in get('#lists .pane').last.locator('button').first.inner_text()
@@ -74,7 +113,7 @@ def main():
         Thread(target=server.serve_forever, daemon=True).start()
         browser = pl.chromium.launch(executable_path=os.environ.get('CHROMIUM'))
         try:
-            for width in (375, 1280):
+            for width in (320, 390, 1280):
                 errors = []
                 page = browser.new_page(viewport={'width': width, 'height': 850})
                 page.on('pageerror', lambda error: errors.append(str(error)))
